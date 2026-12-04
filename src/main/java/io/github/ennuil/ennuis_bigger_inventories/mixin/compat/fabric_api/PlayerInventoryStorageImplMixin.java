@@ -9,6 +9,6 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public abstract class PlayerInventoryStorageImplMixin {
 	@ModifyArg(method = "offer", at = @At(value = "INVOKE", target = "Ljava/util/List;subList(II)Ljava/util/List;"), index = 1, remap = false)
 	private int modifyMainSize(int original) {
-		return HackjobKit.isTenfoursized() ? 40 : original;
+		return original == 36 && HackjobKit.isTenfoursized() ? 40 : original;
 	}
 }

@@ -3,6 +3,7 @@ package io.github.ennuil.ennuis_bigger_inventories.mixin.core.container;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.Container;
 import net.minecraft.world.inventory.ShulkerBoxMenu;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,8 +29,12 @@ public abstract class ShulkerBoxMenuMixin {
 			target = "Lnet/minecraft/world/inventory/ShulkerBoxMenu;checkContainerSize(Lnet/minecraft/world/Container;I)V"
 		)
 	)
-	private int modifySizeCheck(int original, @Local(argsOnly = true) Inventory inventory) {
-		return inventory.isTenfoursized() ? 10 * 3 : original;
+	private int modifySizeCheck(int original, @Local(argsOnly = true) Inventory inventory, @Local(argsOnly = true) Container container) {
+		if (!inventory.isTenfoursized()) return original;
+		if (container.getContainerSize() != 30) {
+			throw new IllegalStateException("The EBI shulker menu requires a 30-slot container, got " + container.getContainerSize());
+		}
+		return 30;
 	}
 
 	@ModifyExpressionValue(

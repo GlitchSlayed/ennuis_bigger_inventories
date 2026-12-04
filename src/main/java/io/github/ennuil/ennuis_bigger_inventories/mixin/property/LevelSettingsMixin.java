@@ -2,7 +2,7 @@ package io.github.ennuil.ennuis_bigger_inventories.mixin.property;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.serialization.Dynamic;
-import io.github.ennuil.ennuis_bigger_inventories.impl.HackjobKitImpl;
+import io.github.ennuil.ennuis_bigger_inventories.impl.migration.WorldExpansion;
 import io.github.ennuil.ennuis_bigger_inventories.impl.interfaces.property.LevelSettingsExtensions;
 import net.minecraft.world.level.LevelSettings;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,9 +26,8 @@ public abstract class LevelSettingsMixin implements LevelSettingsExtensions {
 
 	@ModifyReturnValue(method = "parse", at = @At("RETURN"))
 	private static LevelSettings readProperty(LevelSettings original, Dynamic<?> dynamic) {
-		boolean value = dynamic.get("ennuis_bigger_inventories:is_tenfoursized").asBoolean(false);
+		boolean value = dynamic.get(WorldExpansion.EXPANDED).asBoolean(false);
 		((LevelSettingsExtensions) (Object) original).ebi$setTenfoursized(value);
-		HackjobKitImpl.TenfoursizedProperty.setInstance(value);
 		return original;
 	}
 

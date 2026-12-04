@@ -1,12 +1,11 @@
 package io.github.ennuil.ennuis_bigger_inventories;
 
-import io.github.ennuil.ennuis_bigger_inventories.impl.networking.EBIPackets;
+import io.github.ennuil.ennuis_bigger_inventories.impl.networking.ClientInventoryLayout;
 import io.github.ennuil.ennuis_bigger_inventories.impl.screen.ModMenuTypes;
 import io.github.ennuil.ennuis_bigger_inventories.impl.screen.TenfoursizedContainerScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -16,7 +15,7 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 public class ClientModInit implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		EBIPackets.registerClient();
+		ClientInventoryLayout.register();
 
 		MenuScreens.register(ModMenuTypes.GENERIC_10X1, TenfoursizedContainerScreen::new);
 		MenuScreens.register(ModMenuTypes.GENERIC_10X2, TenfoursizedContainerScreen::new);
@@ -24,8 +23,6 @@ public class ClientModInit implements ClientModInitializer {
 		MenuScreens.register(ModMenuTypes.GENERIC_10X4, TenfoursizedContainerScreen::new);
 		MenuScreens.register(ModMenuTypes.GENERIC_10X5, TenfoursizedContainerScreen::new);
 		MenuScreens.register(ModMenuTypes.GENERIC_10X6, TenfoursizedContainerScreen::new);
-
-		ClientPlayConnectionEvents.DISCONNECT.register((menu, client) -> EBIPackets.tenfoursized = null);
 
 		ScreenEvents.AFTER_INIT.register(((client, screen, scaledWidth, scaledHeight) -> {
 			if (screen instanceof CreativeModeInventoryScreen && client.gameMode.isTenfoursized()) {

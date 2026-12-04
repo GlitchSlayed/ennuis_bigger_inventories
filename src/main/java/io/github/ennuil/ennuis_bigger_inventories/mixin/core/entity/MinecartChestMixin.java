@@ -21,12 +21,12 @@ public abstract class MinecartChestMixin extends AbstractMinecartContainer {
 
 	@ModifyReturnValue(method = "getContainerSize", at = @At("RETURN"))
 	private int modifySize(int original) {
-		return this.level().inferTenfoursized() ? 10 * 3 : original;
+		return original == 27 && this.level().inferTenfoursized() ? 10 * 3 : original;
 	}
 
 	@WrapMethod(method = "createMenu")
 	private AbstractContainerMenu returnTenfoursizedMenu(int syncId, Inventory inventory, Operation<AbstractContainerMenu> original) {
-		if (inventory.isTenfoursized()) {
+		if (inventory.isTenfoursized() && ((MinecartChest) (Object) this).getContainerSize() == 30) {
 			return TenfoursizedContainerMenu.threeRows(syncId, inventory, (MinecartChest) (Object) this);
 		} else {
 			return original.call(syncId, inventory);

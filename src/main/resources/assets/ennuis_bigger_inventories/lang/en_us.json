@@ -9,5 +9,7 @@
   "ennuis_bigger_inventories.expand_all_inventories.confirm.description": "This will expand all inventories so that they will have 10 columns instead of 9. This process, however, cannot be reverted once done. Are you sure you wish to proceed?",
   "ennuis_bigger_inventories.expand_all_inventories.title": "Expanding Inventories on World '%s'",
   "ennuis_bigger_inventories.item_group.saved_hotbars.shifted_left": "%s (←)",
-  "ennuis_bigger_inventories.item_group.saved_hotbars.shifted_right": "%s (→)"
+  "ennuis_bigger_inventories.item_group.saved_hotbars.shifted_right": "%s (→)",
+  "ennuis_bigger_inventories.expand_all_inventories.backup_description": "Create a full world backup, then expand to 10 columns? Players keep their hotbar and inventory rows. Storage blocks and vehicles keep their slot numbers. To undo, restore the backup.",
+  "ennuis_bigger_inventories.expand_all_inventories.failed": "Could not expand inventories"
 }

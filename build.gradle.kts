@@ -3,7 +3,7 @@ plugins {
 	alias(libs.plugins.fabric.loom)
 }
 
-project.version = "0.5.0-beta.1+26.3"
+project.version = "0.5.0-beta.2+26.3"
 project.group = "io.github.ennuil"
 
 dependencies {
@@ -74,4 +74,19 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+}
+
+tasks.test {
+	// Test sources are plain main() harnesses run by migrationTest, not JUnit classes.
+	failOnNoDiscoveredTests.set(false)
+}
+
+val migrationTest by tasks.registering(JavaExec::class) {
+	dependsOn(tasks.testClasses)
+	classpath = sourceSets["test"].runtimeClasspath
+	mainClass.set("io.github.ennuil.ennuis_bigger_inventories.impl.migration.WorldExpansionTest")
+}
+
+tasks.check {
+	dependsOn(migrationTest)
 }

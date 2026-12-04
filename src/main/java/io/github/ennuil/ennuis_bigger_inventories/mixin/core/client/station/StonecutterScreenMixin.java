@@ -96,12 +96,12 @@ public abstract class StonecutterScreenMixin extends AbstractContainerScreen<Sto
 	}
 
 	// Modify offsets
-	@ModifyExpressionValue(method = {"extractContents", "extractTooltip", "mouseClicked"}, at = @At(value = "CONSTANT", args = "intValue=52"))
+	@ModifyExpressionValue(method = {"extractBackground", "extractTooltip", "mouseClicked"}, at = @At(value = "CONSTANT", args = "intValue=52"))
 	private int modify52(int original) {
 		return this.minecraft.gameMode.isTenfoursized() ? 49 : original;
 	}
 
-	@ModifyExpressionValue(method = {"extractBackground", "extractContents", "mouseClicked"}, at = @At(value = "CONSTANT", args = "intValue=119"))
+	@ModifyExpressionValue(method = {"extractBackground", "mouseClicked"}, at = @At(value = "CONSTANT", args = "intValue=119"))
 	private int modify119(int original) {
 		return this.minecraft.gameMode.isTenfoursized() ? 133 : original;
 	}
@@ -112,7 +112,7 @@ public abstract class StonecutterScreenMixin extends AbstractContainerScreen<Sto
 		return this.minecraft.gameMode.isTenfoursized() ? 5 * 3 : original;
 	}
 
-	@ModifyExpressionValue(method = "extractBackground", at = @At(value = "CONSTANT", args = "intValue=12", ordinal = 1))
+	@ModifyExpressionValue(method = "extractBackground", at = @At(value = "CONSTANT", args = "intValue=12", ordinal = 2))
 	private int modify12OnRender(int original) {
 		return this.minecraft.gameMode.isTenfoursized() ? 5 * 3 : original;
 	}

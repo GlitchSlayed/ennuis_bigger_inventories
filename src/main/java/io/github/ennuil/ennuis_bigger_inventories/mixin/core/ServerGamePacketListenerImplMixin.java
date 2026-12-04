@@ -13,24 +13,30 @@ public abstract class ServerGamePacketListenerImplMixin {
 	@Shadow
 	public ServerPlayer player;
 
+	// Both vanilla book screens send the vanilla offhand ID on the wire.
+	@ModifyExpressionValue(method = "handleEditBook", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/game/ServerboundEditBookPacket;slot()I"))
+	private int ebi$resolveBookSlot(int slot) {
+		return slot == 40 && this.player.getInventory().isTenfoursized() ? 44 : slot;
+	}
+
 	@ModifyExpressionValue(method = "handleEditBook", at = @At(value = "CONSTANT", args = "intValue=40"))
 	private int modify40(int original) {
-		return ((io.github.ennuil.ennuis_bigger_inventories.api.EBIServerLevel) this.player.level()).isTenfoursized() ? 40 + 4 : original;
+		return this.player.getInventory().isTenfoursized() ? 40 + 4 : original;
 	}
 
 	@ModifyExpressionValue(method = "handleSetCarriedItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;getSelectionSize()I"))
 	private int modifyGetSelectionSize(int original) {
-		return ((io.github.ennuil.ennuis_bigger_inventories.api.EBIServerLevel) this.player.level()).isTenfoursized() ? 10 : original;
+		return this.player.getInventory().isTenfoursized() ? 10 : original;
 	}
 
 	// 45 is 9 * 4 (36) + 9!
 	@ModifyExpressionValue(method = "handleSetCreativeModeSlot", at = @At(value = "CONSTANT", args = "intValue=45"))
 	private int modify45(int original) {
-		return ((io.github.ennuil.ennuis_bigger_inventories.api.EBIServerLevel) this.player.level()).isTenfoursized() ? 9 + 10 * 4 : original;
+		return this.player.getInventory().isTenfoursized() ? 9 + 10 * 4 : original;
 	}
 
-	@ModifyExpressionValue(method = "tryPickItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;isHotbarSlot(I)Z"))
+	@ModifyExpressionValue(method = {"tryPickItem", "handleEditBook"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;isHotbarSlot(I)Z"))
 	private boolean modifyIsHotbarSlot(boolean original, @Local int index) {
-		return ((io.github.ennuil.ennuis_bigger_inventories.api.EBIServerLevel) this.player.level()).isTenfoursized() ? index >= 0 && index < 10 : original;
+		return this.player.getInventory().isTenfoursized() ? index >= 0 && index < 10 : original;
 	}
 }

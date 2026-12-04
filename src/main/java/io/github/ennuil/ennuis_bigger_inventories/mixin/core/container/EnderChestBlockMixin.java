@@ -31,8 +31,8 @@ public abstract class EnderChestBlockMixin {
 		)
 	)
 	private OptionalInt openTenfoursizedMenu(Player instance, MenuProvider factory, Operation<OptionalInt> original, @Local(argsOnly = true) Player player, @Local PlayerEnderChestContainer container) {
-		if (player.level().inferTenfoursized()) {
-			return player.openMenu(
+		if (player.getInventory().isTenfoursized() && container.getContainerSize() == 30) {
+			return original.call(instance,
 				new SimpleMenuProvider(
 					(syncId, inventory, player2) -> TenfoursizedContainerMenu.threeRows(syncId, inventory, container), CONTAINER_TITLE
 				)

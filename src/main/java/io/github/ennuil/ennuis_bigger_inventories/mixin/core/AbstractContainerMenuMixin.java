@@ -1,5 +1,6 @@
 package io.github.ennuil.ennuis_bigger_inventories.mixin.core;
 
+import io.github.ennuil.ennuis_bigger_inventories.impl.compat.ApotheosisMenu;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.Container;
@@ -21,7 +22,8 @@ public abstract class AbstractContainerMenuMixin {
 		)
 	)
 	private int modifyNines(int original, @Local(argsOnly = true) Container container) {
-		return container instanceof Inventory inventory && inventory.isTenfoursized() ? 10 : original;
+		return container instanceof Inventory inventory && inventory.isTenfoursized()
+			&& !(this instanceof ApotheosisMenu) ? 10 : original;
 	}
 
 	@ModifyExpressionValue(method = "doClick", at = @At(value = "CONSTANT", args = "intValue=9"))

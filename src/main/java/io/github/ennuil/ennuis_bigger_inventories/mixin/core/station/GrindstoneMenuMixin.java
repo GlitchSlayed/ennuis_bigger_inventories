@@ -33,6 +33,6 @@ public abstract class GrindstoneMenuMixin {
 
 	@ModifyExpressionValue(method = "quickMoveStack", at = @At(value = "CONSTANT", args = "intValue=39"))
 	private int modify39(int original, Player player) {
-		return player.level().inferTenfoursized() ? 3 + 10 * 3 : original;
+		return player.level().inferTenfoursized() ? 3 + 10 * 4 : original;
 	}
 }

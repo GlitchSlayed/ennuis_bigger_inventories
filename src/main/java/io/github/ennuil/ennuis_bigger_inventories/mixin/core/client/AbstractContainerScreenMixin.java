@@ -1,5 +1,6 @@
 package io.github.ennuil.ennuis_bigger_inventories.mixin.core.client;
 
+import io.github.ennuil.ennuis_bigger_inventories.impl.compat.ApotheosisMenu;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.fabricmc.api.EnvType;
@@ -23,8 +24,9 @@ public abstract class AbstractContainerScreenMixin extends Screen {
 		method = "<init>(Lnet/minecraft/world/inventory/AbstractContainerMenu;Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/chat/Component;)V",
 		at = @At(value = "CONSTANT", args = "intValue=176")
 	)
-	private static int modifyBackgroundWidth(int original, @Local(argsOnly = true) Inventory inventory) {
-		return inventory.isTenfoursized() ? 194 : original;
+	private static int modifyBackgroundWidth(int original, @Local(argsOnly = true) Inventory inventory,
+			@Local(argsOnly = true) AbstractContainerMenu menu) {
+		return inventory.isTenfoursized() && !(menu instanceof ApotheosisMenu) ? 194 : original;
 	}
 
 	@ModifyExpressionValue(method = {"checkHotbarMouseClicked", "checkHotbarKeyPressed"}, at = @At(value = "CONSTANT", args = "intValue=9"))

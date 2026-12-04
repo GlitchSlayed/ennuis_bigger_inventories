@@ -21,7 +21,7 @@ This repository is Ennui's Bigger Inventories, being ported to Fabric for Minecr
 ## Build and output
 
 - Build the distributable with `./gradlew jar --no-daemon --console=plain`.
-- The expected artifact is under `build/libs/` (currently `ennuis_bigger_inventories-0.5.0-beta.1+26.3.jar`).
+- The expected artifact is under `build/libs/` (currently `ennuis_bigger_inventories-0.5.0-beta.2+26.3.jar`).
 - Do not modify the user's Prism Launcher instance or copy artifacts outside this repository unless the user asks.
 
 ## Current port status

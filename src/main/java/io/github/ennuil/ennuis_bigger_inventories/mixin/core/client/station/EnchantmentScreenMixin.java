@@ -1,5 +1,6 @@
 package io.github.ennuil.ennuis_bigger_inventories.mixin.core.client.station;
 
+import io.github.ennuil.ennuis_bigger_inventories.impl.compat.ApotheosisMenu;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -39,6 +40,11 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		super(menu, inventory, title);
 	}
 
+	@Unique
+	private boolean ebi$usesExpandedArt() {
+		return this.minecraft.gameMode.isTenfoursized() && !(this.menu instanceof ApotheosisMenu);
+	}
+
 	@ModifyArg(
 		method = "extractBackground",
 		at = @At(
@@ -47,7 +53,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		)
 	)
 	private Identifier modifyTexture(Identifier original) {
-		return this.minecraft.gameMode.isTenfoursized() ? EBI_TEXTURE : original;
+		return this.ebi$usesExpandedArt() ? EBI_TEXTURE : original;
 	}
 
 	@ModifyArg(
@@ -59,7 +65,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		)
 	)
 	private Identifier modifyDisabledSlotTexture1(Identifier original) {
-		return this.minecraft.gameMode.isTenfoursized() ? EBI_ENCHANTMENT_SLOT_DISABLED_SPRITE : original;
+		return this.ebi$usesExpandedArt() ? EBI_ENCHANTMENT_SLOT_DISABLED_SPRITE : original;
 	}
 
 	@ModifyArg(
@@ -71,7 +77,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		)
 	)
 	private Identifier modifyDisabledSlotTexture2(Identifier original) {
-		return this.minecraft.gameMode.isTenfoursized() ? EBI_ENCHANTMENT_SLOT_DISABLED_SPRITE : original;
+		return this.ebi$usesExpandedArt() ? EBI_ENCHANTMENT_SLOT_DISABLED_SPRITE : original;
 	}
 
 	@ModifyArg(
@@ -83,7 +89,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		)
 	)
 	private Identifier modifyDisabledLevelTexture(Identifier original, @Local(ordinal = 5) int l) {
-		return this.minecraft.gameMode.isTenfoursized() ? EBI_DISABLED_LEVEL_SPRITES[l] : original;
+		return this.ebi$usesExpandedArt() ? EBI_DISABLED_LEVEL_SPRITES[l] : original;
 	}
 
 	@ModifyArg(
@@ -95,7 +101,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		)
 	)
 	private Identifier modifyHighlightedSlotTexture(Identifier original) {
-		return this.minecraft.gameMode.isTenfoursized() ? EBI_ENCHANTMENT_SLOT_HIGHLIGHTED_SPRITE : original;
+		return this.ebi$usesExpandedArt() ? EBI_ENCHANTMENT_SLOT_HIGHLIGHTED_SPRITE : original;
 	}
 
 	@ModifyArg(
@@ -107,7 +113,7 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		)
 	)
 	private Identifier modifySlotTexture(Identifier original) {
-		return this.minecraft.gameMode.isTenfoursized() ? EBI_ENCHANTMENT_SLOT_SPRITE : original;
+		return this.ebi$usesExpandedArt() ? EBI_ENCHANTMENT_SLOT_SPRITE : original;
 	}
 
 	@ModifyArg(
@@ -119,21 +125,21 @@ public abstract class EnchantmentScreenMixin extends AbstractContainerScreen<Enc
 		)
 	)
 	private Identifier modifyLevelTexture(Identifier original, @Local(ordinal = 5) int l) {
-		return this.minecraft.gameMode.isTenfoursized() ? EBI_ENABLED_LEVEL_SPRITES[l] : original;
+		return this.ebi$usesExpandedArt() ? EBI_ENABLED_LEVEL_SPRITES[l] : original;
 	}
 
 	@ModifyExpressionValue(method = "extractBackground", at = @At(value = "CONSTANT", args = "intValue=86"))
 	private int modify86(int original) {
-		return this.minecraft.gameMode.isTenfoursized() ? 104 : original;
+		return this.ebi$usesExpandedArt() ? 104 : original;
 	}
 
-	@ModifyExpressionValue(method = {"extractBackground", "extractContents", "extractRenderState"}, at = @At(value = "CONSTANT", args = "intValue=108"))
+	@ModifyExpressionValue(method = {"extractBackground", "extractRenderState"}, at = @At(value = "CONSTANT", args = "intValue=108"))
 	private int modify108(int original) {
-		return this.minecraft.gameMode.isTenfoursized() ? 126 : original;
+		return this.ebi$usesExpandedArt() ? 126 : original;
 	}
 
 	@ModifyExpressionValue(method = "mouseClicked", at = @At(value = "CONSTANT", args = "doubleValue=108.0"))
 	private double modify108D(double original) {
-		return this.minecraft.gameMode.isTenfoursized() ? 126.0 : original;
+		return this.ebi$usesExpandedArt() ? 126.0 : original;
 	}
 }

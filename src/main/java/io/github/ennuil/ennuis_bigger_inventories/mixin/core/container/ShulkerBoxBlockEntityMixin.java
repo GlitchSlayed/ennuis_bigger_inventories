@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
+import java.util.Arrays;
 import java.util.stream.IntStream;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 
@@ -19,8 +20,6 @@ public abstract class ShulkerBoxBlockEntityMixin {
 	@Unique
 	private static final int[] AVAILABLE_TENFOURSIZED_SLOTS = IntStream.range(0, 30).toArray();
 
-	// This is horrible but really, the other way around is worse
-	// TODO - Keep a watch on the hackjob and see if it works well
 	@ModifyArg(
 		method = {
 			"<init>(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V",
@@ -32,11 +31,13 @@ public abstract class ShulkerBoxBlockEntityMixin {
 		)
 	)
 	private int modifyDefaultedListSize(int original) {
-		return HackjobKit.isTenfoursized() ? 10 * 3 : original;
+		return original == 27 && HackjobKit.isTenfoursized() ? 30 : original;
 	}
 
 	@ModifyReturnValue(method = "getSlotsForFace", at = @At("RETURN"))
 	private int[] modifyAvailableSlots(int[] original) {
-		return this.getContainerSize() == 30 ? AVAILABLE_TENFOURSIZED_SLOTS : original;
+		return this.getContainerSize() == 30 && original.length == 27
+			&& Arrays.equals(original, 0, 27, AVAILABLE_TENFOURSIZED_SLOTS, 0, 27)
+			? AVAILABLE_TENFOURSIZED_SLOTS : original;
 	}
 }

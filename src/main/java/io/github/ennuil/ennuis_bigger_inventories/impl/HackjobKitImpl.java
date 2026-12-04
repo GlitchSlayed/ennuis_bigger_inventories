@@ -9,13 +9,14 @@ import java.util.ArrayList;
 
 public class HackjobKitImpl {
 	public static class TenfoursizedProperty {
-		private static boolean instance;
+		private static volatile boolean instance;
 
 		public static boolean getInstance() {
 			return instance;
 		}
 
-		public static void setInstance(boolean instance) {
+		public static synchronized void setInstance(boolean instance) {
+			if (TenfoursizedProperty.instance == instance) return;
 			TenfoursizedProperty.instance = instance;
 			// Also recreate the SlotRanges in order to shrink/expand it back to normal
 			SlotRangesAccessor.setSlots(Util.make(new ArrayList<>(), SlotRangesAccessor::callMethod_58084));
@@ -23,7 +24,6 @@ public class HackjobKitImpl {
 			SlotRangesAccessor.setNameLookup(StringRepresentable.createNameLookup(
 				SlotRangesAccessor.getSlots().toArray(new SlotRange[0]), SlotRange::getSerializedName
 			));
-			// TODO - Hackingly modify Inventory.EQUIPMENT_SLOT_MAPPING if anyone else uses it
 		}
 	}
 }

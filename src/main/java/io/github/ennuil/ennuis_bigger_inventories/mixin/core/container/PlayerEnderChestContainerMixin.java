@@ -5,11 +5,12 @@ import net.minecraft.world.inventory.PlayerEnderChestContainer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PlayerEnderChestContainer.class)
 public abstract class PlayerEnderChestContainerMixin {
-	// A better way would be to somehow give a Player to this hecker and use it to conditionally modify the size,
-	// but it would be too risky compared to the hackjob.
+	// This constructor has no player parameter. Use the active layout only for the vanilla capacity.
 	@ModifyArg(
 		method = "<init>",
 		at = @At(
@@ -18,6 +19,15 @@ public abstract class PlayerEnderChestContainerMixin {
 		)
 	)
 	private static int modifySize(int original) {
-        return HackjobKit.isTenfoursized() ? 10 * 3 : original;
-    }
+		return original == 27 && HackjobKit.isTenfoursized() ? 30 : original;
+	}
+
+	@Inject(method = "<init>", at = @At("RETURN"))
+	private void ebi$checkCapacity(CallbackInfo ci) {
+		var container = (PlayerEnderChestContainer) (Object) this;
+		// Vanilla's loader silently skips saved slots that exceed the backing capacity.
+		if (HackjobKit.isTenfoursized() && container.getItems().size() < 30) {
+			throw new IllegalStateException("Expanded ender chests require at least 30 backing slots. Check inventory mod compatibility.");
+		}
+	}
 }

@@ -16,9 +16,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -34,8 +32,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Slice;
 
-import java.util.Collection;
-import java.util.function.Function;
+import java.util.ArrayList;
+import java.util.List;
 
 @Environment(EnvType.CLIENT)
 @Mixin(CreativeModeInventoryScreen.class)
@@ -195,8 +193,8 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
 	}
 
 	@ModifyExpressionValue(method = "handleHotbarLoadOrSave", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;getSelectionSize()I"))
-	private static int modifyGetSelectionSizeOnHandleHotbarLoadOrSave(int original) {
-		return 10;
+	private static int modifyGetSelectionSizeOnHandleHotbarLoadOrSave(int original, @Local List<ItemStack> items) {
+		return items.size();
 	}
 
 	@ModifyArg(method = "handleHotbarLoadOrSave", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;setItem(ILnet/minecraft/world/item/ItemStack;)V"))
@@ -304,38 +302,14 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
 		}
 	}
 
-	// The section where Saved Hotbars are saved
-	// This is also the part where Loom is being a massive pain in the arse with the refmapless mode
-	// Ignore this error!!!
-	@WrapOperation(
-		method = "selectTab",
-		at = {
-			@At(
-				value = "INVOKE",
-				target = "Lnet/minecraft/core/NonNullList;addAll(Ljava/util/Collection;)Z",
-				ordinal = 0,
-				remap = false
-			),
-			@At(
-				value = "INVOKE",
-				target = "Lnet/minecraft/core/NonNullList;addAll(Ljava/util/Collection;)Z",
-				ordinal = 0
-			)
-		},
-		allow = 1
-	)
-	private boolean addHotbarContentsPartially(NonNullList<ItemStack> instance, Collection<ItemStack> collection, Operation<Boolean> original) {
-		if (!this.minecraft.gameMode.isTenfoursized()) {
-			// FIXME - This is dirty!
-			for (int i = 0; i < 9; i++) {
-				instance.add((collection.stream().toList()).get(i + (this.shiftSavedToolbars ? 1 : 0)));
-			}
-
-			// The result doesn't really matter
-			return true;
-		} else {
-			return original.call(instance, collection);
-		}
+	@ModifyExpressionValue(method = "selectTab", at = @At(value = "INVOKE",
+		target = "Lnet/minecraft/client/player/inventory/Hotbar;load(Lnet/minecraft/core/HolderLookup$Provider;)Ljava/util/List;"))
+	private List<ItemStack> ebi$displayPreset(List<ItemStack> items) {
+		var row = new ArrayList<>(items);
+		if (row.size() == 9) row.add(ItemStack.EMPTY);
+		if (this.minecraft.gameMode.isTenfoursized()) return row;
+		int start = this.shiftSavedToolbars ? 1 : 0;
+		return row.subList(start, start + 9);
 	}
 
 	// TODO - I feel like these two should make a click sound of some sort

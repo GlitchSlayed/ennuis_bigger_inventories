@@ -15,7 +15,7 @@ public abstract class BeaconMenuMixin {
 		at = @At(value = "CONSTANT", args = "intValue=36")
 	)
 	private int modify36(int original, int syncId, Container container) {
-		return ((Inventory) container).isTenfoursized() ? 28 : original;
+		return container instanceof Inventory inventory && inventory.isTenfoursized() ? 28 : original;
 	}
 
 	// Quick transfer shenanigans

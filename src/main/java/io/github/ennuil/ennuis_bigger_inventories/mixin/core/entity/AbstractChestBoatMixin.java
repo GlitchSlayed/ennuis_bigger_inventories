@@ -10,7 +10,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.AbstractChestBoat;
-import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
@@ -34,18 +33,18 @@ public abstract class AbstractChestBoatMixin extends AbstractBoat {
 		)
 	)
 	private int modifySizeOnInit(int original, @Local(argsOnly = true) Level level) {
-		return level.inferTenfoursized() ? 10 * 3 : original;
+		return original == 27 && level.inferTenfoursized() ? 10 * 3 : original;
 	}
 
 	@ModifyReturnValue(method = "getContainerSize", at = @At("RETURN"))
 	private int modifySize(int original) {
-		return this.level().inferTenfoursized() ? 10 * 3 : original;
+		return original == 27 && this.level().inferTenfoursized() ? 10 * 3 : original;
 	}
 
 	@WrapMethod(method = "createMenu")
 	private AbstractContainerMenu returnTenfoursizedMenu(int syncId, Inventory inventory, Player player, Operation<AbstractContainerMenu> original) {
-		if (inventory.isTenfoursized()) {
-			return TenfoursizedContainerMenu.threeRows(syncId, inventory, (ChestBoat) (Object) this);
+		if (inventory.isTenfoursized() && ((AbstractChestBoat) (Object) this).getContainerSize() == 30) {
+			return TenfoursizedContainerMenu.threeRows(syncId, inventory, (AbstractChestBoat) (Object) this);
 		} else {
 			return original.call(syncId, inventory, player);
 		}

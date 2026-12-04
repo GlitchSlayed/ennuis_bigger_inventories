@@ -1,10 +1,6 @@
 package io.github.ennuil.ennuis_bigger_inventories.impl.networking.payloads;
 
 import io.github.ennuil.ennuis_bigger_inventories.impl.ModUtils;
-import io.github.ennuil.ennuis_bigger_inventories.impl.networking.EBIPackets;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -26,8 +22,4 @@ public record ClientboundSyncTenfoursizedPacket(boolean tenfoursized) implements
 		byteBuf.writeBoolean(this.tenfoursized);
 	}
 
-	@Environment(EnvType.CLIENT)
-	public static void handle(ClientboundSyncTenfoursizedPacket payload, ClientPlayNetworking.Context context) {
-		EBIPackets.tenfoursized = payload.tenfoursized();
-	}
 }

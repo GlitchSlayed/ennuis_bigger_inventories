@@ -10,5 +10,7 @@
   "ennuis_bigger_inventories.expand_all_inventories.confirm.description": "Isso irá expandir todos os inventários para que tenham 10 colunas ao invés de 9. Esse processo, porém, não poderá ser revertido assim que for realizado. Deseja mesmo continuar?",
   "ennuis_bigger_inventories.expand_all_inventories.title": "Expandindo inventários no mundo '%s'",
   "ennuis_bigger_inventories.item_group.saved_hotbars.shifted_left": "%s (←)",
-  "ennuis_bigger_inventories.item_group.saved_hotbars.shifted_right": "%s (→)"
+  "ennuis_bigger_inventories.item_group.saved_hotbars.shifted_right": "%s (→)",
+  "ennuis_bigger_inventories.expand_all_inventories.backup_description": "Criar um backup completo do mundo e expandir os inventários para 10 colunas? A barra de atalhos, o inventário do jogador e o baú do Ender mantêm suas linhas. Blocos de armazenamento e veículos mantêm a numeração dos espaços. Para desfazer, restaure o backup.",
+  "ennuis_bigger_inventories.expand_all_inventories.failed": "Não foi possível expandir os inventários"
 }

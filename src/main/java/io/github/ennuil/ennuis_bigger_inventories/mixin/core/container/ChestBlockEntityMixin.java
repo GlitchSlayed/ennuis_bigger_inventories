@@ -28,17 +28,17 @@ public abstract class ChestBlockEntityMixin {
 		)
 	)
 	private int modifySize(int original) {
-		return HackjobKit.isTenfoursized() ? 10 * 3 : original;
+		return original == 27 && HackjobKit.isTenfoursized() ? 30 : original;
 	}
 
 	@ModifyReturnValue(method = "getContainerSize", at = @At("RETURN"))
 	private int modifyReturnedSize(int original) {
-		return this.items.size();
+		return original == 27 ? this.items.size() : original;
 	}
 
 	@WrapMethod(method = "createMenu")
 	private AbstractContainerMenu returnTenfoursizedMenu(int syncId, Inventory inventory, Operation<AbstractContainerMenu> original) {
-		if (inventory.isTenfoursized()) {
+		if (inventory.isTenfoursized() && this.items.size() == 30) {
 			return TenfoursizedContainerMenu.threeRows(syncId, inventory, (ChestBlockEntity) (Object) this);
 		} else {
 			return original.call(syncId, inventory);
